@@ -1,0 +1,36 @@
+## Include Directory
+
+Project-specific header files go here.
+
+For the TransportWrapper project, this directory is optional. The main library
+header is in `lib/transport_wrapper/transport_wrapper.h` and is automatically
+included by the build system.
+
+### Usage
+
+If you need to add custom configuration:
+
+```cpp
+// include/config.h
+#pragma once
+
+#define WIFI_SSID "MyNetwork"
+#define WIFI_PASSWORD "password"
+```
+
+Then include it in your code:
+
+```cpp
+#include "config.h"
+```
+
+No configuration files are required by default — the transport wrapper works
+out-of-the-box with Arduino framework defaults.
+
+
+* Include Syntax
+* Include Operation
+* Once-Only Headers
+* Computed Includes
+
+https://gcc.gnu.org/onlinedocs/cpp/Header-Files.html

@@ -1,0 +1,69 @@
+## Libraries
+
+This directory contains reusable libraries for the Mishka TransportWrapper project.
+
+### Current Libraries
+
+#### `transport_wrapper/` — Unified Serial/WiFi Interface
+A C++ library that provides a unified Serial-like interface for both USB-CDC and WiFi
+communication on ESP32-based robots.
+
+**Files:**
+- `transport_wrapper.h` — Public API
+- `transport_wrapper.cpp` — Implementation
+- `README.md` — Documentation
+
+**Usage:**
+```cpp
+#include "transport_wrapper.h"
+
+void setup() {
+    Serial.begin(115200);
+}
+
+void loop() {
+    if (Serial.available()) {
+        int c = Serial.read();
+        Serial.write(c);  // Echo to USB + WiFi
+    }
+}
+```
+
+**See also:** [`transport_wrapper/README.md`](transport_wrapper/README.md)
+
+### Adding New Libraries
+
+To add a new library, create a subdirectory with this structure:
+
+```
+lib/my_library/
+├── my_library.h
+├── my_library.cpp
+└── README.md
+```
+
+The PlatformIO build system will automatically compile and link all libraries
+in this directory (configured via `platformio.ini` with `lib_ldf_mode = chain+`).
+
+### Notes
+
+- Each library should be self-contained and independent of others
+- Keep dependencies minimal (prefer Arduino framework)
+- Document the public API clearly
+
+```
+#include <Foo.h>
+#include <Bar.h>
+
+int main (void)
+{
+  ...
+}
+
+```
+
+The PlatformIO Library Dependency Finder will find automatically dependent
+libraries by scanning project source files.
+
+More information about PlatformIO Library Dependency Finder
+- https://docs.platformio.org/page/librarymanager/ldf.html
